@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Pi Restaurant Manager logo — simple plate + spark mark, drawn by hand.
+       NOTE: Pi Next requires the app logo to follow Pi's trademark
+       guidelines. This is a placeholder mark for the app itself (no Pi
+       logos or wordmarks are used here); confirm the final logo against
+       Pi's trademark guidelines before submission. -->
+  <circle cx="64" cy="64" r="60" fill="#7c3aed"/>
+  <circle cx="64" cy="64" r="44" fill="#ffffff"/>
+  <circle cx="64" cy="64" r="30" fill="none" stroke="#7c3aed" stroke-width="5"/>
+  <path d="M64 44 L70 58 L84 58 L73 66 L77 80 L64 72 L51 80 L55 66 L44 58 L58 58 Z" fill="#f59e0b"/>
+</svg>

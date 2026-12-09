@@ -22,6 +22,12 @@
           <span id="modeBadge" class="badge demo">Checking mode…</span>
         </div>
         <p id="deviceStatus" class="status-line"></p>
+        <div class="row">
+          <button class="btn secondary small" id="piSignInBtn" type="button">
+            π Sign in with Pi
+          </button>
+          <span id="piStatus" class="status-line"></span>
+        </div>
       </header>
 
       <!-- STEP 1 : INPUT -->
@@ -93,6 +99,10 @@
         <div id="resultToolbar" class="toolbar hidden">
           <button class="btn secondary small" id="copyAllBtn" type="button">Copy all posts</button>
           <button class="btn secondary small" id="downloadBtn" type="button">Download as .md</button>
+          <button class="btn secondary small" id="piPremiumBtn" type="button">
+            π Unlock Premium with Pi
+          </button>
+          <span id="piPremiumStatus" class="status-line"></span>
         </div>
       </section>
 
@@ -156,10 +166,13 @@
           Nano), the week plan runs in the cloud.
           <br />
           <span id="footerMode"></span>
+          <br />
+          <a href="/privacy-policy.html">Privacy Policy</a>
         </p>
       </footer>
     </div>
 
+    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

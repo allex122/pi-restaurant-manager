@@ -11,6 +11,14 @@ import {
   generateReplies,
   generateWeekPlan,
 } from "./ai.js";
+import {
+  PREMIUM_PRICE_PI,
+  initPi,
+  isPiBrowser,
+  isPremium,
+  signInWithPi,
+  unlockPremiumWithPi,
+} from "./pi.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -364,3 +372,63 @@ $("tweakBtn").addEventListener("click", async () => {
 });
 
 initStatus();
+initPiUI();
+
+/* ---------- Pi Network: sign-in + Premium (Pi Next 2026) ---------- */
+
+let piAccessToken = null;
+
+async function initPiUI() {
+  const signInBtn = $("piSignInBtn");
+  const premiumBtn = $("piPremiumBtn");
+  const status = $("piStatus");
+  const premiumStatus = $("piPremiumStatus");
+
+  if (isPremium()) {
+    premiumStatus.textContent = "✓ Premium unlocked";
+    premiumBtn.disabled = true;
+  }
+  if (!isPiBrowser()) {
+    // Outside Pi Browser the app still works fully (free tier).
+    status.textContent = "Pi sign-in works inside Pi Browser.";
+    premiumBtn.disabled = true;
+    premiumStatus.textContent = "Premium needs Pi Browser.";
+    return;
+  }
+  const ok = await initPi();
+  if (!ok) {
+    status.textContent = "Pi SDK could not start here.";
+    return;
+  }
+  signInBtn.addEventListener("click", async () => {
+    signInBtn.disabled = true;
+    try {
+      const session = await signInWithPi();
+      piAccessToken = session.accessToken;
+      status.textContent = `Hello, ${session.user.username} (Pi verified ✓)`;
+      signInBtn.textContent = `π ${session.user.username}`;
+      signInBtn.disabled = true;
+    } catch (err) {
+      status.textContent = `Pi sign-in failed: ${err.message}`;
+      signInBtn.disabled = false;
+    }
+  });
+  premiumBtn.addEventListener("click", async () => {
+    if (!piAccessToken) {
+      premiumStatus.textContent = "Sign in with Pi first.";
+      return;
+    }
+    premiumBtn.disabled = true;
+    premiumStatus.textContent = "Waiting for the Pi payment…";
+    try {
+      await unlockPremiumWithPi(piAccessToken);
+      premiumStatus.textContent = "✓ Premium unlocked — unlimited weeks";
+      premiumBtn.disabled = true;
+    } catch (err) {
+      premiumStatus.textContent = `Payment failed: ${err.message}`;
+      premiumBtn.disabled = false;
+    }
+  });
+  // Keep the price visible and honest (placeholder until Boss confirms).
+  premiumBtn.textContent = `π Unlock Premium with Pi (${PREMIUM_PRICE_PI} Pi)`;
+}

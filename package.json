@@ -1,1 +1,18 @@
-{"dependencies":{"firebase":"^13.0.0"},"description":"AI Restaurant Manager — solo entry for #BuildHybridAI 2026. Menu photo/dish name in, a week of Bangla + English social posts out. Firebase AI Logic hybrid inference (Gemini Nano on-device, cloud fallback).","devDependencies":{"vite":"^6.0.0"},"name":"ai-restaurant-manager","private":true,"scripts":{"build":"vite build","dev":"vite","preview":"vite preview"},"type":"module","version":"1.0.0"}
+{
+  "dependencies": {
+    "firebase": "^13.0.0"
+  },
+  "description": "AI Restaurant Manager as a Pi app — Pi Next 2026 entry. Menu photo/dish in, a week of Bangla + English social posts out; Pi sign-in + Pi payments for Premium.",
+  "devDependencies": {
+    "vite": "^6.0.0"
+  },
+  "name": "pi-restaurant-manager",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
