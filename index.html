@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Restaurant Manager — #BuildHybridAI 2026</title>
+    <meta
+      name="description"
+      content="A small restaurant owner uploads a menu photo and gets a week of Bangla + English social media posts from the cloud, while quick replies and caption tweaks run on-device with Gemini Nano — Firebase AI Logic, split per feature."
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>🍽️ AI Restaurant Manager</h1>
+        <p>
+          Menu photo in — a week of social posts out. Bangla + English,
+          made for small restaurants.
+        </p>
+        <div>
+          <span id="modeBadge" class="badge demo">Checking mode…</span>
+        </div>
+        <p id="deviceStatus" class="status-line"></p>
+      </header>
+
+      <!-- STEP 1 : INPUT -->
+      <section class="card">
+        <h2><span class="step">1</span>Your restaurant &amp; dish</h2>
+        <p class="hint">
+          Type a dish name, or upload a food photo — or both. The AI reads
+          the photo when one is attached.
+        </p>
+
+        <div class="row">
+          <div>
+            <label for="restaurantName">Restaurant name</label>
+            <input id="restaurantName" type="text" value="Kolapasi" placeholder="e.g. Kolapasi" />
+          </div>
+          <div>
+            <label for="dishName">Signature dish</label>
+            <input id="dishName" type="text" value="Chicken Biryani" placeholder="e.g. Chicken Biryani" />
+          </div>
+        </div>
+
+        <label>Food photo (optional — JPEG or PNG)</label>
+        <div class="drop" id="dropZone">
+          📷 Click to choose a photo, or drop one here
+          <input id="photoInput" type="file" accept="image/jpeg,image/png" hidden />
+        </div>
+        <img id="photoPreview" alt="Dish preview" />
+
+        <div class="row">
+          <div>
+            <label for="tone">Tone</label>
+            <select id="tone">
+              <option value="warm and friendly">Warm &amp; friendly</option>
+              <option value="fun and playful">Fun &amp; playful</option>
+              <option value="festive and celebratory">Festive</option>
+              <option value="professional and elegant">Professional</option>
+            </select>
+          </div>
+          <div>
+            <label for="platform">Posting on</label>
+            <select id="platform">
+              <option value="Facebook and Instagram">Facebook + Instagram</option>
+              <option value="Facebook">Facebook only</option>
+              <option value="Instagram">Instagram only</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn secondary" id="sampleBtn" type="button">
+          Use a sample dish instead
+        </button>
+      </section>
+
+      <!-- STEP 2 : GENERATE -->
+      <section class="card">
+        <h2><span class="step">2</span>Generate the week</h2>
+        <p class="hint">
+          One click makes 7 daily posts (idea + Bangla caption + English
+          caption + hashtags + best time) plus a Daily Special post.
+          This is the heavy job, so it runs <strong>in the cloud</strong> —
+          reading a food photo and planning a whole week needs the bigger
+          model. The badge on the results shows where it actually ran.
+        </p>
+        <button class="btn" id="generateBtn" type="button">
+          ✨ Generate my week of posts
+        </button>
+        <div id="genError" class="error hidden"></div>
+        <div id="results"></div>
+        <div id="resultToolbar" class="toolbar hidden">
+          <button class="btn secondary small" id="copyAllBtn" type="button">Copy all posts</button>
+          <button class="btn secondary small" id="downloadBtn" type="button">Download as .md</button>
+        </div>
+      </section>
+
+      <!-- STEP 3 : REPLIES + QUICK TWEAK -->
+      <section class="card">
+        <h2><span class="step">3</span>Reply to a customer comment</h2>
+        <p class="hint">
+          Paste a comment from Facebook or Instagram and get 3 reply
+          options — Bangla, English, and mixed. Replies are short and
+          personal, so they run <strong>on-device only</strong> (Gemini
+          Nano): instant, free, and nothing leaves the browser. If
+          on-device AI is not available here, this step says so instead
+          of quietly sending your text to the cloud.
+        </p>
+        <label for="commentInput">Customer comment</label>
+        <textarea
+          id="commentInput"
+          placeholder="e.g. The biryani was amazing! Best in Brisbane 😍"
+        ></textarea>
+        <button class="btn" id="replyBtn" type="button">💬 Suggest replies</button>
+        <div id="replyError" class="error hidden"></div>
+        <div id="replyResults"></div>
+
+        <h3 class="subhead">Quick caption tweak — also on-device</h3>
+        <p class="hint">
+          Paste a caption you already wrote and make it shorter, more
+          playful, or more professional. Same on-device-only rule as
+          replies: fast, private, free.
+        </p>
+        <label for="tweakInput">Caption to tweak</label>
+        <textarea
+          id="tweakInput"
+          placeholder="e.g. Our chicken biryani is hot, fresh and made with love every single morning!"
+        ></textarea>
+        <div class="row">
+          <div>
+            <label for="tweakStyle">Make it…</label>
+            <select id="tweakStyle">
+              <option value="shorter">Shorter &amp; punchier</option>
+              <option value="playful">More playful</option>
+              <option value="professional">More professional</option>
+            </select>
+          </div>
+          <div>
+            <label aria-hidden="true">&nbsp;</label>
+            <button class="btn" id="tweakBtn" type="button">✏️ Tweak my caption</button>
+          </div>
+        </div>
+        <div id="tweakError" class="error hidden"></div>
+        <div id="tweakResults"></div>
+      </section>
+
+      <footer>
+        <p>
+          Built solo for
+          <a href="https://firebasehybridaihackathon.devpost.com/" target="_blank" rel="noreferrer"
+            >#BuildHybridAI 2026</a
+          >
+          — Firebase AI Logic hybrid inference, split per feature:
+          quick replies &amp; caption tweaks run on-device only (Gemini
+          Nano), the week plan runs in the cloud.
+          <br />
+          <span id="footerMode"></span>
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+.env.local
+firebase-config.local.js
+# Firebase App Check debug token — LOCAL ONLY. Never commit, never bundle.
+appcheck-debug-token.local.js
